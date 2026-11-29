@@ -117,3 +117,4 @@ portfolio/
 - **LinkedIn**: [linkedin.com/in/karthikveeranala/](https://www.linkedin.com/in/karthikveeranala/)
 - **Email**: [veeranalakarthik@gmail.com](mailto:veeranalakarthik@gmail.com)
 - **Discord**: `karthikkkkv`
+NKMZG3
