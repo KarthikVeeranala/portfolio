@@ -56,6 +56,19 @@ export default function ProjectDetailDrawer({
           </div>
 
           <div className="flex items-center gap-3">
+            {project.links.liveDemoUrl && (
+              <a
+                href={project.links.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold uppercase text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded transition-all"
+              >
+                <Gamepad2 size={15} />
+                <span>PLAY LIVE DEMO</span>
+                <ExternalLink size={13} />
+              </a>
+            )}
+
             {project.links.playableEmbed && handlePlayPhaser && (
               <button
                 onClick={handlePlayPhaser}
@@ -247,39 +260,60 @@ export default function ProjectDetailDrawer({
           </div>
 
           {/* Links & Repository Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#27272a]">
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all"
-              >
-                <span>VIEW GITHUB REPOSITORY</span>
-                <ExternalLink size={14} />
-              </a>
-            )}
+          <div className="pt-4 border-t border-[#27272a] space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {project.links.liveDemoUrl && (
+                <a
+                  href={project.links.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all"
+                >
+                  <Gamepad2 size={14} />
+                  <span>PLAY LIVE DEMO (NEW TAB)</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
 
-            {project.links.build && (
-              <a
-                href={project.links.build}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white border border-[#9e0b0b] bg-[#1a1a1e] hover:bg-[#9e0b0b] rounded transition-all"
-              >
-                <span>DOWNLOAD STANDALONE BUILD</span>
-                <ExternalLink size={14} />
-              </a>
-            )}
+              {project.links.github && (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all"
+                >
+                  <span>VIEW GITHUB REPOSITORY</span>
+                  <ExternalLink size={14} />
+                </a>
+              )}
 
-            {project.links.playableEmbed && handlePlayPhaser && (
-              <button
-                onClick={handlePlayPhaser}
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all cursor-pointer"
-              >
-                <Gamepad2 size={14} />
-                <span>LAUNCH WEBGL PLAYABLE DEMO</span>
-              </button>
+              {project.links.build && (
+                <a
+                  href={project.links.build}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white border border-[#9e0b0b] bg-[#1a1a1e] hover:bg-[#9e0b0b] rounded transition-all"
+                >
+                  <span>DOWNLOAD STANDALONE BUILD</span>
+                  <ExternalLink size={14} />
+                </a>
+              )}
+
+              {project.links.playableEmbed && handlePlayPhaser && (
+                <button
+                  onClick={handlePlayPhaser}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all cursor-pointer"
+                >
+                  <Gamepad2 size={14} />
+                  <span>LAUNCH WEBGL PLAYABLE DEMO</span>
+                </button>
+              )}
+            </div>
+
+            {project.links.note && (
+              <p className="text-xs text-[#a1a1aa] bg-[#101012] border border-[#27272a] rounded px-3.5 py-2.5 leading-relaxed">
+                {project.links.note}
+              </p>
             )}
           </div>
         </div>

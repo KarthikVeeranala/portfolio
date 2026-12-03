@@ -13,10 +13,12 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
 
   const filteredProjects = PROJECTS.filter((p) => {
     if (activeFilter === "all") return true;
+    if (p.filterCategories?.includes(activeFilter)) return true;
     if (activeFilter === "unreal") return p.category === "unreal" || p.engine.includes("Unreal");
+    if (activeFilter === "webgl") return p.category === "webgl" || p.engine.includes("WebGL");
     if (activeFilter === "tools") return p.category === "tools";
     if (activeFilter === "combat") return p.category === "combat";
-    return true;
+    return false;
   });
 
   return (
@@ -34,7 +36,7 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
           <div className="w-44 h-3 bg-[#9e0b0b] mb-6" />
 
           <p className="text-base sm:text-xl text-[#a1a1aa] max-w-3xl leading-relaxed font-normal">
-            Production gameplay systems, automation tooling, and mechanics developed for Unreal Engine 5.7 and WebGL. Click any project to inspect its C++ code, architecture, and video evidence.
+            Production gameplay systems, automation tooling, and mechanics developed for Unreal Engine 5.7, Three.js, and WebGL. Click any project to inspect its code, architecture, and video evidence.
           </p>
 
           {/* Factual Highlights Bar (Corrected per user instructions) */}
@@ -44,7 +46,7 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
               <span className="text-xs text-[#a1a1aa] font-semibold uppercase tracking-wider">Unreal Engine &amp; C++</span>
             </div>
             <div className="p-4 bg-[#101012] border border-[#27272a] rounded-md shadow-md">
-              <span className="block font-display text-2xl font-black text-white">4 PROJECTS</span>
+              <span className="block font-display text-2xl font-black text-white">5 PROJECTS</span>
               <span className="text-xs text-[#a1a1aa] font-semibold uppercase tracking-wider">Shipped &amp; Playable</span>
             </div>
             <div className="p-4 bg-[#101012] border border-[#27272a] rounded-md shadow-md">
@@ -58,6 +60,7 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
             {[
               { id: "all", label: "all projects" },
               { id: "unreal", label: "unreal engine" },
+              { id: "webgl", label: "3d & webgl" },
               { id: "tools", label: "tools & automation" },
               { id: "combat", label: "combat & mechanics" },
             ].map((tab) => (
@@ -114,7 +117,11 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
                 {/* Inspect Overlay Prompt */}
                 <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-black uppercase text-white bg-[#9e0b0b] rounded shadow-lg">
-                    <span>INSPECT C++ BREAKDOWN</span>
+                    <span>
+                      {project.technicalBreakdown.codeLanguage === "cpp"
+                        ? "INSPECT C++ BREAKDOWN"
+                        : "INSPECT CODE & SYSTEMS"}
+                    </span>
                     <ArrowUpRight size={14} />
                   </span>
                 </div>
@@ -159,7 +166,7 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
                     <ArrowUpRight size={14} />
                   </button>
 
-                  {project.slug === "city-of-aethel" && (
+                  {project.links.playableEmbed && project.slug === "city-of-aethel" && (
                     <button
                       onClick={onOpenPhaserGame}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase text-white border border-[#9e0b0b] bg-[#1a1a1e] hover:bg-[#9e0b0b] rounded transition-all cursor-pointer"
@@ -167,6 +174,20 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
                       <Gamepad2 size={14} />
                       <span>PLAY WEBGL BUILD</span>
                     </button>
+                  )}
+
+                  {project.links.liveDemoUrl && (
+                    <a
+                      href={project.links.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase text-white border border-[#9e0b0b] bg-[#1a1a1e] hover:bg-[#9e0b0b] rounded transition-all"
+                      title="Launch fullscreen WebGL build in a new tab"
+                    >
+                      <Gamepad2 size={14} />
+                      <span>PLAY LIVE DEMO</span>
+                      <ArrowUpRight size={13} />
+                    </a>
                   )}
                 </div>
               </div>

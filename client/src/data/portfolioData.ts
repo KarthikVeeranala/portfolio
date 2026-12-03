@@ -8,7 +8,8 @@ export interface ProjectMedia {
 export interface ProjectItem {
   slug: string;
   title: string;
-  category: "unreal" | "tools" | "combat";
+  category: "unreal" | "tools" | "combat" | "webgl";
+  filterCategories?: string[];
   engine: string;
   type: string;
   award?: string;
@@ -39,6 +40,7 @@ export interface ProjectItem {
   links: {
     github?: string;
     build?: string;
+    liveDemoUrl?: string;
     playableEmbed?: boolean;
     note?: string;
   };
@@ -160,6 +162,132 @@ void FE2ESandbox::PipeBackbufferToFFmpeg(FViewport* InViewport, const FString& O
     ],
     links: {
       note: "Commercial codebase under Cyrus 365 proprietary license. Architecture diagrams and workflow documentation available upon request."
+    }
+  },
+  {
+    slug: "the-unseen-first-contact",
+    title: "THE UNSEEN: FIRST CONTACT",
+    category: "webgl",
+    filterCategories: ["webgl", "combat"],
+    engine: "Three.js & WebGL",
+    type: "OUT OF BOUNDS Hackathon // 12-Hour Vertical Slice",
+    description: "A 12-hour 3D psychological horror slice in Three.js featuring dual asymmetric fear perspectives ([TAB]), 87.3 MHz analog radio tuning, and The Domino Protocol. Early web prototype (minor bugs) — a full Unreal Engine edition is planned in ~1 year.",
+    role: "Solo Lead Game Designer & Gameplay Engineer (12-Hour Hackathon)",
+    period: "Nov 2026 (12-Hour Build)",
+    thumbnail: assetUrl("portfolio_media/screenshots/the_unseen/00_the_unseen_title_menu.png"),
+    video: assetUrl("videos/06_the_unseen.mp4"),
+    tags: ["Three.js", "TypeScript", "WebGL2", "Web Audio API"],
+    systems: [
+      "Dual-Perspective Horror ([TAB]): Real-time switching between GUY (66° wide ash-grey isolation & dissolving echoes) and GIRL (54° crimson tunnel vision, CRT snow & red-eyed doorway stalkers).",
+      "PATH A — The Domino Protocol: Striking the Resonance Fork ([LMB]) cascades across Environment Power (7.5s blackouts & door latch trips within 8m), Composure (-15%/-22%/-30% + 6.5s Trans-Sight), and Curse AI (stun <6.5m or alert >6.5m).",
+      "Spatial Web Audio & 87.3 MHz Radio: Proximity Daisy Bell bandpass loop, mouse-drag/scroll frequency tuner, Attendance Register clues, and sub-bass camera-shake transmissions from UNKNOWN.",
+      "Total Blackout Scare & 3-Step Exorcism: Full fixture blackout, dead-flashlight animated jumpscare (Mash [LMB]/[E] struggle meter), and Fork Stun -> Place 3 Binding Papers -> Apply 1 Crimson Seal."
+    ],
+    overview: {
+      genre: "3D Third-Person Dual-Perspective Psychological Survival Horror",
+      platform: "Web / Desktop Browser (WebGL2 + Web Audio API)",
+      engineVersion: "Three.js & TypeScript (12-Hour Prototype; Full Unreal Engine Build ~1 Year)",
+      teamSize: "Solo Developer & Game Designer",
+      summary: "Built from scratch in a 12-hour sprint for the OUT OF BOUNDS Hackathon, THE UNSEEN: FIRST CONTACT follows two strangers locked inside St. Jude Academy's Wing B who must switch incompatible fear lenses ([TAB]), tune an analog radio to 87.3 MHz, and survive THE UNMARKED. Because this is a rapid 12-hour vertical slice, a few minor prototype bugs remain — a much larger, polished full version is actively being developed in Unreal Engine (~1 year target)."
+    },
+    contributions: [
+      "Dual-Perspective Architecture (PerspectiveLayers.ts): Dynamically switches Three.js camera FOV, fog density/color, spotlight cones, wall decals, and visibility layers between GUY and GIRL.",
+      "The Domino Protocol (DominoProtocol.ts): Designed and engineered a 3-system Resonance Fork cascade coupling room lighting/doors, player Composure & Trans-Perspective Sight, and CurseAI state transitions.",
+      "Audio & Radio Puzzle Pipeline (AudioManager.ts / StoryModals.ts): Implemented spatial Web Audio attenuation, drag-to-tune 87.3 MHz radio dial, Attendance Register lore clue, and non-repeating reactive dialogue barks.",
+      "Boss Encounter, Jumpscare & Inventory (CurseAI.ts / RadialWheel.ts): Built cursorless [C] Radial Hand Wheel item equipping, Total Blackout mash-to-escape jumpscare, 3 Binding Papers, and Crimson Seal exorcism."
+    ],
+    technicalBreakdown: {
+      architecture: "Built on a modular Three.js + TypeScript simulation loop with OTS raycast camera collision, NearestFilter PS1 texture sampling, pmndrs/postprocessing effects, Web Audio spatial nodes, and FirstContactDirector orchestrating state progression.",
+      challenges: "Scoping dual-perspective rendering, XZ circle-vs-AABB collision, 3D animations, boss AI, and procedural Web Audio into a playable 12-hour slice left a few rough edges; the architecture is now being carried into a full Unreal Engine edition (~1 year).",
+      codeSnippetTitle: "DominoProtocol.ts — 3-System Acoustic Resonance Cascade",
+      codeLanguage: "typescript",
+      codeSnippet: `// PATH A — THE DOMINO PROTOCOL ("The Acoustic Resonance Cascade")
+// One Resonance Fork strike cascades across Environment, Entity AI & Psyche
+export class DominoProtocol {
+  public triggerCascade(params: DominoTriggerParams): DominoOutcome {
+    const { origin, band, phase, activeActor, env, curseAI, perspectives, camera, audio } = params;
+
+    // 1. ENVIRONMENT: Overload nearby lights + trip locked door latches (< 8m)
+    for (const pt of env.roomLights) {
+      if (pt.position.distanceTo(origin) < 13.5) pt.intensity = 0.025;
+    }
+    for (const door of env.doors) {
+      if (door.locked && Math.hypot(door.position.x - origin.x, door.position.z - origin.z) < 8.0) {
+        door.locked = false;
+        if (!door.isOpen) door.toggle();
+      }
+    }
+
+    // 2. ENTITY AI: Stun/Expose Curse (< 6.5m) vs Long-Range Rebar Pursuit Alert
+    const curseDist = origin.distanceTo(curseAI.position);
+    if (curseDist < 6.5 && curseAI.state !== 'DEAD') {
+      const exposeBoss = phase === 'CURSE_ENCOUNTER' && band === 2;
+      curseAI.stun(env.curseActor, exposeBoss ? 6.5 : 4.5, exposeBoss);
+    } else if (curseAI.state !== 'DEAD') {
+      curseAI.alertToPosition(env.curseActor, origin);
+    }
+
+    // 3. PSYCHE: Drain Composure + grant 6.5s Trans-Perspective Sight
+    this.transSightRemaining = 6.5;
+    perspectives.setTransPerspective(true, camera);
+    if (activeActor.composure < 0.30) void audio.playPhantomStepsBehind();
+  }
+}`
+    },
+    metrics: [
+      { label: "Build Scope", value: "12-Hr Hackathon Slice" },
+      { label: "Upcoming Release", value: "Unreal Engine (~1 Yr)" },
+      { label: "Special Mechanism", value: "Domino Protocol (3-Sys)" },
+      { label: "Build Status", value: "Playable (Minor Bugs)" }
+    ],
+    gallery: [
+      {
+        type: "video",
+        url: assetUrl("videos/06_the_unseen.mp4"),
+        title: "THE UNSEEN: FIRST CONTACT — Playtest Recording",
+        caption: "Real-time Three.js playtest capturing Wing B exploration, dual perspectives, flashlight pickup, and radio mechanics"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/00_the_unseen_title_menu.png"),
+        title: "3D Title Menu — Room 101 Classroom Diorama",
+        caption: "Real-time Three.js classroom diorama with the portable radio, resonance fork, attendance register, and stalking shadow"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/01_guy_perspective.png"),
+        title: "GUY Perspective — Fear of Abandonment",
+        caption: "Wide ash-grey 66° FOV showing translucent dissolving grey ash-echo silhouettes and Room 101 flashlight"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/02_girl_perspective.png"),
+        title: "GIRL Perspective — Fear of Claustrophobia",
+        caption: "Compressed 54° crimson lens inspecting the unplugged portable radio looping Daisy Bell in Room 204"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/03_the_unmarked_curse.png"),
+        title: "THE UNMARKED — Wing B Stalker Encounter",
+        caption: "Horned Wing B entity cornering the player behind hallway bench barricades during blackout tension"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/04_env_room101.png"),
+        title: "Room 101 — Flashlights & Echo Investigation",
+        caption: "PS1 NearestFilter classroom lighting, OTS third-person framing, and objective tracking HUD"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/05_env_room204.png"),
+        title: "Room 204 — Unplugged Radio Broadcast",
+        caption: "Atmospheric lighting around the teacher desk where the 87.3 MHz mystery begins"
+      }
+    ],
+    links: {
+      github: "https://github.com/KarthikVeeranala/The-Unseen",
+      liveDemoUrl: "https://karthikveeranala.github.io/The-Unseen/",
+      note: "12-hour hackathon vertical slice playable directly in browser (best experienced in full-screen new tab; contains a few minor prototype bugs). A full, expanded Unreal Engine version is currently in development (~1 year target)."
     }
   },
   {
@@ -592,11 +720,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     verifiedLabel: "C++ CODE & REPOSITORIES",
     skills: [
       { name: "C++ (C++17 / C++20)", highlight: true, context: "Unreal Engine 5.7 & UE4 Systems, Win32 API, Gameplay Physics" },
-      { name: "TypeScript / JavaScript", highlight: true, context: "Phaser 3, WebGL & 14+ Playable Prototypes at Aicade" },
+      { name: "TypeScript / JavaScript", highlight: true, context: "Three.js, Phaser 3, WebGL2 & Playable Prototypes" },
       { name: "C#", highlight: false, context: "General Coursework, Tools & Scripting" },
       { name: "Blueprints Visual Scripting", highlight: false, context: "Unreal Engine Gameplay Prototyping, AI & Level Logic" },
       { name: "Python", highlight: false, context: "Automation Scripts & Tooling Workflows" },
-      { name: "HLSL / Materials", highlight: false, context: "Emissive PCB Trace Shaders & Water Reflections" }
+      { name: "HLSL / GLSL Shaders", highlight: false, context: "Custom GLSL Fog/PostFX, Emissive PCB & Water Reflections" }
     ]
   },
   {
@@ -606,6 +734,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     verifiedLabel: "SHIPPED & PLAYABLE BUILDS",
     skills: [
       { name: "Unreal Engine 5.7 / UE4", highlight: true, context: "C++ Subsystems, E2E Automation Plugin, Gameplay & Blueprints" },
+      { name: "Three.js / WebGL2", highlight: true, context: "3D OTS Camera, Dual-Perspective Layers & Web Audio (The Unseen)" },
       { name: "Phaser 3 / WebGL", highlight: true, context: "City of Aethel (IGDC 2025) & 14+ Web Prototypes at Aicade" },
       { name: "Slate / UMG", highlight: false, context: "Custom UE5 Editor Panels, Runtime UI Reflection & Discovery" },
       { name: "Matter.js", highlight: false, context: "2D Rigid-Body Impulses, Parabolic Arcs & Verlet Ragdolls" }
@@ -619,6 +748,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "6-DOF Zero-Gravity Flight", highlight: true, context: "Newtonian Thruster Inertia & Pitch/Yaw/Roll Torque (The Interlude)" },
       { name: "Predictive Lead-Target AI", highlight: true, context: "Velocity-Vector Intercept Math & Evasive Rolls (The Interlude)" },
+      { name: "Dual-Perspective & Domino Systems", highlight: true, context: "Trans-Sight Rendering, Coupled Power/AI Cascade & Curse AI (The Unseen)" },
       { name: "Melee Combos, i-Frames & Boss AI", highlight: true, context: "5-Hit Combo Buffers, 180ms Dodge Rolls & Multi-Phase Bosses (City of Aethel)" },
       { name: "In-Game Terminal & Logic Puzzles", highlight: false, context: "Command Tokenizer, Flag Validation & Security Overrides (ByteOasis)" },
       { name: "TPS Aiming, Recoil & Weapon Heat", highlight: false, context: "Overheat Cooldowns, Malware Waves & Flanking AI (Geek'O'Wars)" }
@@ -645,11 +775,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     verifiedLabel: "LEVEL MAPS, PROTOTYPES & E2E FLOWS",
     skills: [
       { name: "Systems Deconstruction via Automation", highlight: true, context: "Dissecting Core Loops, Progression States & UI Flows Before Writing E2E Tests (Cyrus 365)" },
+      { name: "Dual-Perspective Horror & Domino Design", highlight: true, context: "Asymmetric Lens Design, Risk-Reward Fork Pacing & 87.3 MHz Clues (The Unseen)" },
       { name: "Level Mapping & Encounter Design", highlight: true, context: "Side-Scroller Level Maps, Combat Pacing & Boss Arenas (City of Aethel)" },
-      { name: "Core Gameplay Loops & Progression", highlight: true, context: "Player Objectives, Reward Structure & Puzzle Gates (ByteOasis, Cyrus 365)" },
+      { name: "Core Gameplay Loops & Progression", highlight: false, context: "Player Objectives, Reward Structure & Puzzle Gates (ByteOasis, Cyrus 365)" },
       { name: "Combat Feel & Game Juice", highlight: false, context: "Hit-Stop Timing, Attack Telegraphs, Recoil & Camera Kickback" },
-      { name: "Rapid Prototyping & Playtesting", highlight: false, context: "14+ Playable Mechanics Prototypes (Aicade) & 3x Hackathon Podiums" },
-      { name: "Resource Tension & Pacing", highlight: false, context: "Ammo Scarcity, Heat Thresholds & Escalating Wave Directors (Geek'O'Wars, The Interlude)" }
+      { name: "Rapid Prototyping & Playtesting", highlight: false, context: "14+ Playable Mechanics Prototypes (Aicade) & 12–48Hr Hackathon Vertical Slices" }
     ]
   }
 ];
