@@ -100,7 +100,7 @@ export default function Hero({ onOpenDemoReel }: HeroProps) {
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#101012] hover:bg-[#1a1a1e] text-white font-display text-xs sm:text-sm uppercase font-black tracking-wide rounded-md transition-all shadow-md hover:-translate-y-0.5 cursor-pointer"
             >
               <Play size={16} className="fill-current text-[#bf1515]" />
-              <span>WATCH DEMO REEL (02:13)</span>
+              <span>WATCH DEMO REEL (02:31)</span>
             </button>
 
             {/* Resume (PDF) */}

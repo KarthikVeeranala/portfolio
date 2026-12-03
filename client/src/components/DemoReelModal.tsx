@@ -12,7 +12,8 @@ const CHAPTERS = [
   { time: 42, title: "00:42 — Cyrus 365 (Enterprise UE5 Harness)" },
   { time: 58, title: "00:58 — ByteOasis (Terminal Logic & Puzzles)" },
   { time: 86, title: "01:26 — Geek'O'Wars (Third-Person Cyber Survival)" },
-  { time: 107, title: "01:47 — City of Aethel (2D Combat & Boss AI)" }
+  { time: 107, title: "01:47 — City of Aethel (2D Combat & Boss AI)" },
+  { time: 130, title: "02:10 — THE UNSEEN: FIRST CONTACT (3D Horror)" }
 ];
 
 export default function DemoReelModal({ isOpen, onClose }: DemoReelModalProps) {
@@ -151,7 +152,7 @@ export default function DemoReelModal({ isOpen, onClose }: DemoReelModalProps) {
           <div className="flex items-center gap-2.5">
             <span className="w-3 h-3 bg-[#9e0b0b] rounded-sm" />
             <h3 id="reel-modal-title" className="font-display text-sm sm:text-base font-black text-white uppercase">
-              KARTHIK VEERANALA // GAME PROGRAMMER DEMO REEL (02:13)
+              KARTHIK VEERANALA // GAME PROGRAMMER DEMO REEL (02:31)
             </h3>
           </div>
           <button
@@ -212,14 +213,14 @@ export default function DemoReelModal({ isOpen, onClose }: DemoReelModalProps) {
             <input
               type="range"
               min={0}
-              max={duration || 133}
+              max={duration || 151}
               step={0.1}
               value={currentTime}
               onChange={handleSeek}
               className="flex-1 h-1.5 bg-[#27272a] rounded-lg appearance-none cursor-pointer accent-[#9e0b0b]"
               aria-label="Seek video progress"
             />
-            <span className="text-[11px] text-[#a1a1aa] min-w-[38px]">{formatTime(duration || 133)}</span>
+            <span className="text-[11px] text-[#a1a1aa] min-w-[38px]">{formatTime(duration || 151)}</span>
           </div>
 
           {/* Buttons Row */}
