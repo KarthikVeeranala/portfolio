@@ -262,6 +262,19 @@ export default function ProjectDetailDrawer({
           {/* Links & Repository Actions */}
           <div className="pt-4 border-t border-[#27272a] space-y-3">
             <div className="flex flex-wrap items-center gap-3">
+              {project.links.itchUrl && (
+                <a
+                  href={project.links.itchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 font-display text-xs uppercase font-black text-white bg-[#9e0b0b] hover:bg-[#bf1515] rounded shadow-sm transition-all"
+                >
+                  <Gamepad2 size={14} />
+                  <span>PLAY / DOWNLOAD ON ITCH.IO</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+
               {project.links.liveDemoUrl && (
                 <a
                   href={project.links.liveDemoUrl}

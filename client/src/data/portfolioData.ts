@@ -41,6 +41,7 @@ export interface ProjectItem {
     github?: string;
     build?: string;
     liveDemoUrl?: string;
+    itchUrl?: string;
     playableEmbed?: boolean;
     note?: string;
   };
@@ -165,16 +166,137 @@ void FE2ESandbox::PipeBackbufferToFFmpeg(FViewport* InViewport, const FString& O
     }
   },
   {
+    slug: "small-beginnings",
+    title: "Small Beginnings",
+    category: "unreal",
+    filterCategories: ["unreal", "tools", "combat"],
+    engine: "Unreal Engine 5.7",
+    type: "Special Mention / Respawn Game Jam Hyderabad 2026",
+    award: "Special Mention — Respawn Game Jam 2026",
+    description: "A systemic 2.5D architectural puzzle platformer in UE 5.7 C++ where linked symbol groups (X, △, ○) propagate Red/Blue/Green property changes across rooms and persist campaign-wide.",
+    role: "Solo Game Programmer, Technical Architect & Level/UI Designer",
+    period: "Dec 2026 (v1.1.0 Release)",
+    thumbnail: assetUrl("portfolio_media/screenshots/small_beginnings/03_chamber00_blue_laser_1080p.png"),
+    video: assetUrl("videos/07_small_beginnings.mp4"),
+    tags: ["Unreal Engine 5.7", "C++", "Python Tooling", "Puzzle Systems"],
+    systems: [
+      "Event-Driven Group Propagation & Persistence (UJamRunSubsystem): Authoritative Red/Blue/Green property transitions debit Resonance Energy cleanly, apply permanent Property Locking seals, and persist state across all 8 campaign chambers.",
+      "Systemic Block Physics & Environmental Mechanisms: Custom contact-only Green grabbing (pushing, gravity, tipping, stacking), Hold/Latch/Timed pressure plates, AND/OR mechanism receivers, mechanical gates, and cutaway W/S wall stairwells.",
+      "Deterministic Python Level Builder & Validator: JSON recipe pipeline paired with a state-space puzzle solver and Unreal Editor Python construction script generating modular sculpted stone chambers without drifting functional collision.",
+      "Full Post-Jam v1.1.0 Production Polish: Real-time Lore Prologue, 3-stage spoiler-free Progressive Hints, Practice Chamber Select, Overview Camera panning ([TAB]), and native Win64 Shipping packaging."
+    ],
+    overview: {
+      genre: "2.5D Systemic Architectural Puzzle Platformer",
+      platform: "Windows 64-bit (UE 5.7.4 Shipping Build)",
+      engineVersion: "Unreal Engine 5.7.4 (C++ & Editor Python)",
+      teamSize: "Solo Developer (v1.1.0 Complete Ownership)",
+      summary: "Built originally for Respawn Game Jam Hyderabad 2026 (Special Mention) under the theme 'SMALL BEGINNINGS' and expanded into a polished v1.1.0 public release on itch.io. Players manipulate linked carved-stone symbol groups using a 300 cm Resonance emitter—where every property shift echoes across every matching sibling in the room and carries forward through eight interconnected chambers."
+    },
+    contributions: [
+      "Persistent Run Architecture (JamRunSubsystem.cpp / RoomManager.cpp): Engineered authoritative group property storage, room-entry snapshot retry restoration, locked-block propagation invariants, and campaign flow.",
+      "Custom Collision & Green Physics (JamCharacterMovementComponent.cpp / PropertyBlock.cpp): Implemented walkable Blue support surfaces, Red destruction triggers, contact-gated Green block carrying, chain pushing, gravity tipping, and wall stairwell traversal.",
+      "Recipe-Driven Level Builder & State-Space Solver (Python): Built a pure-Python mathematical validator verifying solvability and minimum costs alongside deterministic UE5 Editor level construction scripts.",
+      "Production UI, Audio & Cinematics: Integrated dynamic UMG HUD, 3-stage hints, adaptive music subsystems, real-time Lore Prologue, and custom in-engine branding."
+    ],
+    technicalBreakdown: {
+      architecture: "UJamRunSubsystem owns authoritative campaign state (Resonance Energy, group properties, locked block IDs, room progression) across level loads, while each level's ARoomManager registers local APropertyBlock actors and commits deterministic room-entry snapshots.",
+      challenges: "Preserving identical collision envelopes for multi-tile platforms while upgrading visuals to instanced sculpted stone blocks, preventing Green push/stack exploits across gaps and stairwells, and ensuring clean room-entry retries.",
+      codeSnippetTitle: "JamRunSubsystem.cpp — Authoritative Group Propagation & Locking",
+      codeLanguage: "cpp",
+      codeSnippet: `bool UJamRunSubsystem::TryChangeGroupProperty(EPuzzleGroup Group, EPuzzleProperty NewProperty)
+{
+    EManipulationRejectionReason Reason = EManipulationRejectionReason::None;
+    int32 Cost = 0;
+    if (!CanChangeGroupProperty(Group, NewProperty, Reason, Cost))
+    {
+        return false;
+    }
+
+    const int32 Index = JamPuzzleUtils::GetGroupIndex(Group);
+    const EPuzzleProperty OldProperty = GroupProperties[Index];
+    ManipulationPoints -= Cost;
+    PointsSpentInCurrentRoom += Cost;
+    GroupProperties[Index] = NewProperty;
+
+    int32 UnlockedAffectedCount = 0, LockedUnaffectedCount = 0;
+    TArray<FName> NewlyLockedIds;
+    if (ARoomManager* RoomMgr = GetActiveRoomManager())
+    {
+        RoomMgr->PropagateAuthoritativeGroupChange(
+            Group, NewProperty, true, UnlockedAffectedCount, LockedUnaffectedCount, NewlyLockedIds);
+    }
+
+    OnGroupPropertyChanged.Broadcast(Group, OldProperty, NewProperty);
+    return true;
+}`
+    },
+    metrics: [
+      { label: "Campaign Scope", value: "8 Solvable Chambers" },
+      { label: "Jam Recognition", value: "Special Mention" },
+      { label: "Engine & Code", value: "UE 5.7.4 (C++ / Py)" },
+      { label: "Release Package", value: "Win64 Shipping v1.1.0" }
+    ],
+    gallery: [
+      {
+        type: "video",
+        url: assetUrl("videos/07_small_beginnings.mp4"),
+        title: "Small Beginnings (v1.1.0) — Official Release Trailer",
+        caption: "Full 1080p capture showcasing the Lore Prologue, Red/Blue/Green resonance mechanics, Overview Mode, and Ending Citadel"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/03_chamber00_blue_laser_1080p.png"),
+        title: "Chamber 00 — Resonance Blue Bridge",
+        caption: "Sculpted carved-stone Cross (X) blocks turned Blue via hand-origin Resonance beam"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/04_chamber02_green_sculpted_1080p.png"),
+        title: "Chamber 02 — Contact Green Grab & Mechanisms",
+        caption: "Pushing movable Green Circle blocks to activate Hold/Latch stone plates"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/04_chamber03_overview_1080p.png"),
+        title: "Chamber 03 — [TAB] Overview Camera",
+        caption: "Surveying multi-elevation limestone architecture, cutaway wall stairwells, and linked Red/Blue groups"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/05_chamber04_mechanisms_1080p.png"),
+        title: "Chamber 04 — Timed Plates & Mechanical Gates",
+        caption: "Timed plate countdowns synced with AND/OR mechanism gates across chamber levels"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/07_lore_prologue_collapse_1080p.png"),
+        title: "Lore Prologue — The Great Fracture",
+        caption: "Real-time opening cinematic set in the ancient sanctuary before the collapse"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/small_beginnings/06_ending_citadel_1080p.png"),
+        title: "Ending Terrace — Monumental Citadel Reveal",
+        caption: "Closing vista overlooking the distant stepped citadel"
+      }
+    ],
+    links: {
+      github: "https://github.com/KarthikVeeranala/GameJam-2026",
+      itchUrl: "https://karthikkkkv.itch.io/small-beginnings",
+      note: "Playable Windows 64-bit Shipping release (v1.1.0) available on itch.io with full source code, Level Builder scripts, and architecture documentation on GitHub."
+    }
+  },
+  {
     slug: "the-unseen-first-contact",
     title: "THE UNSEEN: FIRST CONTACT",
     category: "webgl",
     filterCategories: ["webgl", "combat"],
     engine: "Three.js & WebGL",
     type: "OUT OF BOUNDS Hackathon // 12-Hour Vertical Slice",
-    description: "A 12-hour 3D psychological horror slice in Three.js featuring dual asymmetric fear perspectives ([TAB]), 87.3 MHz analog radio tuning, and The Domino Protocol. Early web prototype (minor bugs) — a full Unreal Engine edition is planned in ~1 year.",
+    description: "A 12-hour 3D psychological horror slice in Three.js featuring dual asymmetric fear perspectives ([TAB]), 87.3 MHz analog radio tuning, and The Domino Protocol. Playable directly in your browser on itch.io.",
     role: "Solo Lead Game Designer & Gameplay Engineer (12-Hour Hackathon)",
     period: "Nov 2026 (12-Hour Build)",
-    thumbnail: assetUrl("portfolio_media/screenshots/the_unseen/00_the_unseen_title_menu.png"),
+    thumbnail: assetUrl("portfolio_media/screenshots/the_unseen/01_unseen_title_1080p.png"),
     video: assetUrl("videos/06_the_unseen.mp4"),
     tags: ["Three.js", "TypeScript", "WebGL2", "Web Audio API"],
     systems: [
@@ -244,50 +366,51 @@ export class DominoProtocol {
       {
         type: "video",
         url: assetUrl("videos/06_the_unseen.mp4"),
-        title: "THE UNSEEN: FIRST CONTACT — Playtest Recording",
-        caption: "Real-time Three.js playtest capturing Wing B exploration, dual perspectives, flashlight pickup, and radio mechanics"
+        title: "THE UNSEEN: FIRST CONTACT — Official Trailer",
+        caption: "Live 1080p Three.js gameplay capturing Wing B exploration, dual fear perspectives, red-eyed watchers, and THE UNMARKED"
       },
       {
         type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/00_the_unseen_title_menu.png"),
+        url: assetUrl("portfolio_media/screenshots/the_unseen/01_unseen_title_1080p.png"),
         title: "3D Title Menu — Room 101 Classroom Diorama",
         caption: "Real-time Three.js classroom diorama with the portable radio, resonance fork, attendance register, and stalking shadow"
       },
       {
         type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/01_guy_perspective.png"),
+        url: assetUrl("portfolio_media/screenshots/the_unseen/02_unseen_lore_opening_1080p.png"),
+        title: "November 1998 — St. Jude Academy Lore Intro",
+        caption: "Typewriter prologue establishing Row Three and the locked Wing B classrooms"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/03_unseen_guy_room101_1080p.png"),
         title: "GUY Perspective — Fear of Abandonment",
-        caption: "Wide ash-grey 66° FOV showing translucent dissolving grey ash-echo silhouettes and Room 101 flashlight"
+        caption: "Wide ash-grey 66° FOV exploring Room 101 by flashlight"
       },
       {
         type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/02_girl_perspective.png"),
-        title: "GIRL Perspective — Fear of Claustrophobia",
-        caption: "Compressed 54° crimson lens inspecting the unplugged portable radio looping Daisy Bell in Room 204"
+        url: assetUrl("portfolio_media/screenshots/the_unseen/04_unseen_girl_watcher_1080p.png"),
+        title: "GIRL Perspective — Doorway Watcher",
+        caption: "Compressed 54° crimson lens catching red-eyed doorway watchers in Room 204"
       },
       {
         type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/03_the_unmarked_curse.png"),
-        title: "THE UNMARKED — Wing B Stalker Encounter",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/05_unseen_hallway_unmarked_1080p.png"),
+        title: "Hallway Reunion & THE UNMARKED",
+        caption: "GUY and GIRL meeting in Hallway_Lobby beneath crimson emergency lights with THE UNMARKED lurking ahead"
+      },
+      {
+        type: "image",
+        url: assetUrl("portfolio_media/screenshots/the_unseen/06_unseen_curse_encounter_1080p.png"),
+        title: "Wing B Stalker Encounter",
         caption: "Horned Wing B entity cornering the player behind hallway bench barricades during blackout tension"
-      },
-      {
-        type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/04_env_room101.png"),
-        title: "Room 101 — Flashlights & Echo Investigation",
-        caption: "PS1 NearestFilter classroom lighting, OTS third-person framing, and objective tracking HUD"
-      },
-      {
-        type: "image",
-        url: assetUrl("portfolio_media/screenshots/the_unseen/05_env_room204.png"),
-        title: "Room 204 — Unplugged Radio Broadcast",
-        caption: "Atmospheric lighting around the teacher desk where the 87.3 MHz mystery begins"
       }
     ],
     links: {
       github: "https://github.com/KarthikVeeranala/The-Unseen",
       liveDemoUrl: "https://karthikveeranala.github.io/The-Unseen/",
-      note: "12-hour hackathon vertical slice playable directly in browser (best experienced in full-screen new tab; contains a few minor prototype bugs). A full, expanded Unreal Engine version is currently in development (~1 year target)."
+      itchUrl: "https://karthikkkkv.itch.io/the-unseen",
+      note: "12-hour hackathon vertical slice playable directly in browser on itch.io & GitHub Pages (best on Brave/Firefox with headphones). A full expanded Unreal Engine edition is planned."
     }
   },
   {
@@ -865,6 +988,14 @@ export interface AchievementItem {
 }
 
 export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    title: "Special Mention",
+    event: "Respawn Game Jam Hyderabad 2026",
+    date: "Dec 2026",
+    badge: "SPECIAL MENTION",
+    projectSlug: "small-beginnings",
+    description: "Earned a Special Mention for Small Beginnings, a systemic 2.5D architectural puzzle platformer built in Unreal Engine 5.7.4 (C++) around the theme 'SMALL BEGINNINGS'."
+  },
   {
     title: "1st Place Winner",
     event: "CodeDay 2.0 (24-Hour Hackathon)",

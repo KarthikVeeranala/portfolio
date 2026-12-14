@@ -46,7 +46,7 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
               <span className="text-xs text-[#a1a1aa] font-semibold uppercase tracking-wider">Unreal Engine &amp; C++</span>
             </div>
             <div className="p-4 bg-[#101012] border border-[#27272a] rounded-md shadow-md">
-              <span className="block font-display text-2xl font-black text-white">5 PROJECTS</span>
+              <span className="block font-display text-2xl font-black text-white">{PROJECTS.length} PROJECTS</span>
               <span className="text-xs text-[#a1a1aa] font-semibold uppercase tracking-wider">Shipped &amp; Playable</span>
             </div>
             <div className="p-4 bg-[#101012] border border-[#27272a] rounded-md shadow-md">
@@ -174,6 +174,20 @@ export default function FeaturedProjects({ onOpenPhaserGame }: FeaturedProjectsP
                       <Gamepad2 size={14} />
                       <span>PLAY WEBGL BUILD</span>
                     </button>
+                  )}
+
+                  {project.links.itchUrl && (
+                    <a
+                      href={project.links.itchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase text-white border border-[#9e0b0b] bg-[#1a1a1e] hover:bg-[#9e0b0b] rounded transition-all"
+                      title="View and play on itch.io"
+                    >
+                      <Gamepad2 size={14} />
+                      <span>PLAY ON ITCH.IO</span>
+                      <ArrowUpRight size={13} />
+                    </a>
                   )}
 
                   {project.links.liveDemoUrl && (
