@@ -1,5 +1,6 @@
 import { ArrowDown, Download, Play, Linkedin, Github, Mail, Instagram, Youtube } from "lucide-react";
 import { assetUrl } from "../data/portfolioData";
+import { ItchIoIcon } from "./ItchIoIcon";
 
 interface HeroProps {
   onOpenDemoReel: () => void;
@@ -30,6 +31,11 @@ const FLOATING_SOCIALS = [
     name: "YouTube",
     href: "https://www.youtube.com/@karthikkkk.v",
     icon: Youtube,
+  },
+  {
+    name: "itch.io",
+    href: "https://karthikkkkv.itch.io/",
+    icon: ItchIoIcon,
   },
 ];
 

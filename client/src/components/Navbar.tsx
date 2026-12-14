@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Linkedin, Github, Mail, Instagram, Youtube } from "lucide-react";
+import { ItchIoIcon } from "./ItchIoIcon";
 
 interface NavItem {
   id: string;
@@ -46,6 +47,12 @@ const SOCIAL_LINKS = [
     href: "https://www.youtube.com/@karthikkkk.v",
     icon: Youtube,
     label: "yt"
+  },
+  {
+    name: "itch.io",
+    href: "https://karthikkkkv.itch.io/",
+    icon: ItchIoIcon,
+    label: "itch"
   }
 ];
 
